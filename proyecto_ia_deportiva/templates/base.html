@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Deporte IA{% endblock %} · Deporte IA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <div class="contenedor">
+      <a class="logo" href="{{ url_for('inicio') }}"><i></i> Deporte IA</a>
+      <nav class="menu" aria-label="Principal">
+        <a href="{{ url_for('inicio') }}" class="{{ 'activo' if request.endpoint == 'inicio' }}">Inicio</a>
+        <a href="{{ url_for('form_lesion') }}" class="{{ 'activo' if request.endpoint in ('form_lesion','ruta_predecir_lesion') }}">Riesgo de lesión</a>
+        <a href="{{ url_for('form_talento') }}" class="{{ 'activo' if request.endpoint in ('form_talento','ruta_predecir_talento') }}">Detección de talento</a>
+        <a href="{{ url_for('ranking') }}" class="{{ 'activo' if request.endpoint == 'ranking' }}">Ranking</a>
+        <a href="{{ url_for('etica') }}" class="{{ 'activo' if request.endpoint == 'etica' }}">Ética y privacidad</a>
+      </nav>
+    </div>
+  </header>
+  <main>{% block contenido %}{% endblock %}</main>
+  <footer>
+    <div class="contenedor">
+      Proyecto académico de IA deportiva. Las predicciones son orientativas y <b>no sustituyen</b> la valoración de un entrenador, un médico deportivo o un fisioterapeuta.
+      · <a href="{{ url_for('etica') }}">Ética y privacidad</a>
+    </div>
+  </footer>
+</body>
+</html>

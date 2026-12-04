@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Resultado: riesgo de lesión{% endblock %}
+{% block contenido %}
+{% set maximo = [r.umbral_alto * 1.7, r.probabilidad * 1.1] | max %}
+<div class="contenedor pagina">
+  <h1>Resultado: riesgo de lesión</h1>
+  <p class="sub">Estimación para la semana siguiente a los datos ingresados.</p>
+  <div class="resultado">
+    <section class="tarjeta">
+      <span class="insignia {{ r.nivel }}">Riesgo {{ r.nivel }}</span>
+      <div class="grande">{{ '%.1f'|format(r.probabilidad * 100) }}%<small> · probabilidad {{ '%.3f'|format(r.probabilidad) }}</small></div>
+      <p>Equivale a <b>{{ r.veces_base }}×</b> la tasa media de lesión del grupo estudiado ({{ '%.1f'|format(r.tasa_base * 100) }}%).</p>
+
+      <div class="escala" aria-label="Escala de riesgo">
+        <div class="b" style="width:{{ r.umbral_medio / maximo * 100 }}%"></div>
+        <div class="m" style="width:{{ (r.umbral_alto - r.umbral_medio) / maximo * 100 }}%"></div>
+        <div class="a" style="flex:1"></div>
+        <span class="marca" style="left:{{ [r.probabilidad / maximo * 100, 99]|min }}%"></span>
+      </div>
+      <div class="leyenda"><span>Bajo</span><span>Medio (≥ {{ '%.1f'|format(r.umbral_medio * 100) }}%)</span><span>Alto (≥ {{ '%.1f'|format(r.umbral_alto * 100) }}%)</span></div>
+
+      <div class="chips">
+        {% if r.acwr is not none %}<div class="chip"><b>{{ r.acwr }}</b>Carga aguda:crónica (km)</div>{% endif %}
+        <div class="chip"><b>{{ '%.0f'|format(v.km_totales) }} km</b>Última semana</div>
+        <div class="chip"><b>{{ '%.0f'|format((v.km_Z3_4 + v.km_Z5_T1_T2) / v.km_totales * 100 if v.km_totales else 0) }}%</b>Km intensos</div>
+      </div>
+
+      <h3>Qué hacer con este resultado</h3>
+      {% if r.nivel == 'alto' %}
+        <p>La semana se parece a las de mayor riesgo del grupo. Conviene revisar con el entrenador si hubo un salto brusco de carga, si la recuperación es suficiente y si hay molestias que vigilar.</p>
+      {% elif r.nivel == 'medio' %}
+        <p>Riesgo ligeramente por encima de lo habitual. Vigila la progresión de carga y la recuperación en los próximos días.</p>
+      {% else %}
+        <p>La semana está dentro del patrón de menor riesgo. Mantén una progresión gradual de la carga.</p>
+      {% endif %}
+      <p class="aviso">Este modelo tiene una capacidad predictiva modesta (AUC ≈ {{ '%.2f'|format(r.auc) }} en atletas nunca vistos): la lesión depende de muchos factores que no se miden aquí. Es una ayuda para la conversación con el entrenador, no un diagnóstico.</p>
+    </section>
+
+    <section class="tarjeta">
+      <h3 style="margin-top:0">Tu semana frente a corredores de élite</h3>
+      <p class="sub">Percentil de las variables que más pesan en el modelo (50 = valor típico).</p>
+      {% for b in r.barras %}
+      <div class="fila-barra">
+        <span>{{ b.nombre }}</span>
+        <div class="pista"><div class="relleno" style="width:{{ b.pct }}%"></div></div>
+        <b>P{{ b.pct }}</b>
+      </div>
+      {% endfor %}
+      <p class="aviso info">Un percentil alto en carga o intensidad no implica lesión por sí mismo; lo importante es el cambio respecto a lo que el atleta tolera.</p>
+      <div class="acciones" style="margin-top:20px">
+        <a class="btn oscuro" href="{{ url_for('form_lesion') }}">Nueva evaluación</a>
+        <a class="btn fino" href="{{ url_for('inicio') }}">Inicio</a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

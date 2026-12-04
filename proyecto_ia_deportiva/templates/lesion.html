@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Riesgo de lesión{% endblock %}
+{% block contenido %}
+<div class="contenedor pagina">
+  <h1>Riesgo de lesión</h1>
+  <p class="sub">Resume la última semana de entrenamiento del atleta (7 días) y los kilómetros de las dos semanas anteriores.</p>
+
+  {% if errores %}
+  <div class="errores" role="alert"><b>Revisa estos datos:</b><ul>{% for e in errores %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+
+  <div class="barra-ejemplos">
+    <span>Cargar ejemplo:</span>
+    <button type="button" class="btn fino" data-ejemplo="normal">Semana habitual</button>
+    <button type="button" class="btn fino" data-ejemplo="pico">Aumento brusco de carga</button>
+    <button type="button" class="btn fino" data-ejemplo="descarga">Semana de descarga</button>
+  </div>
+
+  <form class="tarjeta" method="post" action="{{ url_for('ruta_predecir_lesion') }}" id="form-lesion" novalidate>
+    {% set ns = namespace(grupo='') %}
+    {% for c in campos %}
+      {% if c.grupo != ns.grupo %}
+        {% if ns.grupo != '' %}</div></section>{% endif %}
+        <section class="grupo"><h3>{{ c.grupo }}</h3><div class="campos">
+        {% set ns.grupo = c.grupo %}
+      {% endif %}
+      <div>
+        <label for="{{ c.name }}">{{ c.label }}{% if c.ayuda %}<small>{{ c.ayuda }}</small>{% endif %}</label>
+        <input type="number" inputmode="decimal" id="{{ c.name }}" name="{{ c.name }}" min="{{ c.min }}" max="{{ c.max }}" step="{{ c.step }}"
+               value="{{ valores.get(c.name, c.default) }}" required>
+      </div>
+    {% endfor %}
+    </div></section>
+    <button class="btn" type="submit">Calcular riesgo</button>
+  </form>
+</div>
+<script>
+const EJEMPLOS = {
+  normal:   {sesiones:6,dias_descanso:1,km_totales:50,km_max_dia:14,horas_alternativo:1,sesiones_fuerza:1,km_Z3_4:4,km_Z5_T1_T2:4,sesiones_duras:1,dias_intervalos:2,esfuerzo_medio:3.2,esfuerzo_max:5,exito_medio:5.9,recuperacion_media:2.2,recuperacion_min:1.6,km_sem_1:48,km_sem_2:50},
+  pico:     {sesiones:6,dias_descanso:1,km_totales:40.3,km_max_dia:12.8,horas_alternativo:0,sesiones_fuerza:2,km_Z3_4:6.7,km_Z5_T1_T2:4.8,sesiones_duras:1,dias_intervalos:2,esfuerzo_medio:4,esfuerzo_max:8.3,exito_medio:6.5,recuperacion_media:3.1,recuperacion_min:1.7,km_sem_1:40.4,km_sem_2:20.3},
+  descarga: {sesiones:2,dias_descanso:5,km_totales:16,km_max_dia:10,horas_alternativo:0,sesiones_fuerza:1,km_Z3_4:0,km_Z5_T1_T2:0,sesiones_duras:0,dias_intervalos:0,esfuerzo_medio:0,esfuerzo_max:0,exito_medio:0,recuperacion_media:0,recuperacion_min:0,km_sem_1:46,km_sem_2:84}
+};
+document.querySelectorAll('[data-ejemplo]').forEach(b => b.addEventListener('click', () => {
+  const e = EJEMPLOS[b.dataset.ejemplo];
+  for (const k in e) { const i = document.getElementById(k); if (i) i.value = e[k]; }
+}));
+</script>
+{% endblock %}

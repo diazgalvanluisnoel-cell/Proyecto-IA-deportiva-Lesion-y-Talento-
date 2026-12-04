@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<section class="hero">
+  <div class="contenedor">
+    <span class="etiqueta">IA aplicada al deporte</span>
+    <h1>Entrena más inteligente. <span>Detecta antes.</span></h1>
+    <p>Dos sistemas de aprendizaje automático: uno estima el riesgo de lesión a partir de la carga de entrenamiento y otro identifica potencial deportivo en niños y adolescentes.</p>
+    <div class="acciones">
+      <a class="btn" href="{{ url_for('form_lesion') }}">Calcular riesgo de lesión</a>
+      <a class="btn sec" href="{{ url_for('form_talento') }}">Evaluar talento</a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+    <h2 class="titulo">Los dos sistemas</h2>
+    <p class="sub">Cada uno con su modelo, sus datos y sus límites explicados con claridad.</p>
+    <div class="rejilla g2">
+      <article class="tarjeta sistema">
+        <span class="etiqueta" style="color:var(--verde);background:#e6f6ef;border-color:#b6e2d0">Sistema 1 · datos reales</span>
+        <h3>Riesgo de lesión</h3>
+        <p>Estima la probabilidad de que un corredor sufra una lesión en el período siguiente, a partir de su última semana de entrenamiento: kilómetros, intensidad, descanso, esfuerzo y recuperación percibidos y cambio de carga respecto a las semanas previas.</p>
+        <div class="chips">
+          <div class="chip"><b>{{ '%.2f'|format(met_les.roc_auc) }}</b>AUC en test</div>
+          <div class="chip"><b>{{ modelo_les }}</b>Mejor modelo</div>
+          <div class="chip"><b>42 798</b>semanas · 74 atletas</div>
+        </div>
+        <p class="aviso">La lesión es un evento raro y difícil de predecir. El modelo ordena el riesgo de forma modesta: úsalo como señal de alerta, no como diagnóstico.</p>
+        <p><a class="btn oscuro" href="{{ url_for('form_lesion') }}">Abrir formulario</a></p>
+      </article>
+      <article class="tarjeta sistema dos">
+        <span class="etiqueta" style="color:#b64d00;background:#fff0e3;border-color:#ffd2ad">Sistema 2 · datos sintéticos</span>
+        <h3>Detección de talento</h3>
+        <p>Clasifica el potencial de niños y adolescentes en nivel alto, medio o bajo y los ubica en un ranking. Combina edad cronológica y biológica, antropometría, tests físicos, coordinación y herencia deportiva.</p>
+        <div class="chips">
+          <div class="chip"><b>{{ '%.0f'|format(met_tal.accuracy * 100) }}%</b>Exactitud en test</div>
+          <div class="chip"><b>{{ '%.2f'|format(met_tal.roc_auc_ovr) }}</b>AUC (OvR)</div>
+          <div class="chip"><b>500</b>registros simulados</div>
+        </div>
+        <p class="aviso">Entrenado con datos simulados porque no existen datos públicos de niños con estas variables. Sirve para demostrar el método, no para decidir sobre personas reales.</p>
+        <p><a class="btn oscuro" href="{{ url_for('form_talento') }}">Abrir formulario</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" style="padding-top:0">
+  <div class="contenedor">
+    <div class="tarjeta">
+      <h2 style="margin-top:0">Cómo funciona</h2>
+      <div class="rejilla g3">
+        <div><div class="dato">1</div><b>Ingresas los datos</b><br><span class="sub">Un formulario con rangos validados.</span></div>
+        <div><div class="dato">2</div><b>El modelo calcula</b><br><span class="sub">Mismo preprocesamiento que en el entrenamiento.</span></div>
+        <div><div class="dato">3</div><b>Ves el resultado</b><br><span class="sub">Nivel, probabilidad y gráficos para interpretarlo.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+,0
+modelo,LogisticRegression
+accuracy,0.63
+precision_macro,0.6527962552352796
+recall_macro,0.6235449735449735
+f1_macro,0.6323505392695221
+roc_auc_ovr,0.8352585840085841

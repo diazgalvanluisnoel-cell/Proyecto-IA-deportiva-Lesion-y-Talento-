@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Ética y privacidad{% endblock %}
+{% block contenido %}
+<div class="contenedor pagina">
+  <h1>Ética y privacidad</h1>
+  <p class="sub">Principios con los que se diseñó este proyecto.</p>
+  <div class="rejilla g2">
+    <section class="tarjeta"><h3 style="margin-top:0">Privacidad y anonimización</h3>
+      <ul class="lista"><li>No se piden nombres: solo códigos anónimos.</li><li>Las evaluaciones viven en memoria y se pierden al cerrar la aplicación.</li><li>El dataset de lesiones es público, con atletas enmascarados (CC0).</li><li>En un uso real, los datos de salud y rendimiento exigen cifrado, control de acceso y el mínimo de datos necesarios.</li></ul></section>
+    <section class="tarjeta"><h3 style="margin-top:0">Menores de edad</h3>
+      <ul class="lista"><li>Evaluar a menores requiere consentimiento informado de madres, padres o tutores y asentimiento del menor.</li><li>Los resultados no deben compartirse con terceros sin autorización ni usarse para etiquetar a un niño.</li><li>El menor y su familia pueden retirarse y pedir que se borren sus datos.</li></ul></section>
+    <section class="tarjeta"><h3 style="margin-top:0">Sesgos en la detección de talento</h3>
+      <ul class="lista"><li><b>Maduración:</b> los niños que maduran antes rinden más a corto plazo (efecto de edad relativa). Por eso el modelo usa la edad biológica y la compara con niños de maduración similar.</li><li><b>Sexo y contexto:</b> las normas de rendimiento difieren entre sexos y por acceso a instalaciones o nutrición.</li><li><b>Etiquetas subjetivas:</b> si las etiquetas vienen de entrenadores, el modelo hereda sus sesgos.</li></ul>
+      <p><b>Mitigación:</b> auditar el rendimiento por sexo y edad, revisar a los niños con puntaje medio, reevaluar cada año y dejar siempre la decisión final a personas.</p></section>
+    <section class="tarjeta"><h3 style="margin-top:0">Límites de los modelos</h3>
+      <ul class="lista"><li>El modelo de lesiones logra un AUC modesto: sirve como señal, no como diagnóstico.</li><li>El modelo de talento se entrenó con datos simulados: demuestra el método, no es válido para decisiones reales.</li><li>Ninguna predicción debe usarse para excluir, sancionar o desfavorecer a un deportista.</li></ul></section>
+  </div>
+</div>
+{% endblock %}

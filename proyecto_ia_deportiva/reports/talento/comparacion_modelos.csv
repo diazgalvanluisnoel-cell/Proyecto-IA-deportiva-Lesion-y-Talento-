@@ -1,0 +1,4 @@
+modelo,accuracy_cv,f1_macro_cv,roc_auc_cv,accuracy_std
+LogisticRegression,0.66,0.6433,0.841,0.0614
+GradientBoosting,0.6275,0.6104,0.7891,0.0567
+RandomForest,0.63,0.6044,0.7995,0.0367

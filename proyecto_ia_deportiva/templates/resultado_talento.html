@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Resultado: talento{% endblock %}
+{% block contenido %}
+<div class="contenedor pagina">
+  <h1>Resultado: detección de talento</h1>
+  <p class="sub">{{ sexos[v.sexo] }} · {{ deportes[v.deporte] }} · {{ v.edad_cronologica }} años (biológica {{ v.edad_biologica }}) · IMC {{ r.imc }}</p>
+  <div class="resultado">
+    <section class="tarjeta">
+      <span class="insignia {{ {'alto': 'bajo', 'medio': 'medio', 'bajo': 'alto'}[r.nivel] }}" style="{% if r.nivel == 'alto' %}background:var(--verde){% elif r.nivel == 'bajo' %}background:#6c7a89{% endif %}">Talento {{ r.nivel }}</span>
+      <div class="grande">#{{ r.posicion }}<small> de {{ r.total }} niños de referencia</small></div>
+      <p>Puntaje de talento <b>{{ r.puntaje }}</b> (0 a 1) · supera al <b>{{ r.percentil }}%</b> de la población de referencia.</p>
+
+      <h3>Probabilidad por nivel</h3>
+      {% for n in ['alto', 'medio', 'bajo'] %}
+      <div class="fila-barra">
+        <span style="text-transform:capitalize">{{ n }}</span>
+        <div class="pista"><div class="relleno {{ 'naranja' if n == 'medio' }}" style="width:{{ r.probabilidades[n] * 100 }}%; {% if n == 'bajo' %}background:#8a99a8{% endif %}"></div></div>
+        <b>{{ '%.0f'|format(r.probabilidades[n] * 100) }}%</b>
+      </div>
+      {% endfor %}
+      <p class="aviso">Un nivel «bajo» o «medio» hoy no descarta el potencial futuro: la maduración, el entrenamiento y la motivación cambian mucho entre los 9 y los 17 años. Úsalo para orientar, no para excluir.</p>
+    </section>
+
+    <section class="tarjeta">
+      <h3 style="margin-top:0">Tests frente a niños de edad biológica similar</h3>
+      <p class="sub">Percentil dentro de los niños de la referencia con ±1,5 años de edad biológica (mayor es mejor).</p>
+      {% for b in r.barras %}
+      <div class="fila-barra">
+        <span>{{ b.nombre }}</span>
+        <div class="pista"><div class="relleno naranja" style="width:{{ b.pct }}%"></div></div>
+        <b>P{{ b.pct }}</b>
+      </div>
+      {% endfor %}
+      <div class="acciones" style="margin-top:22px">
+        <a class="btn oscuro" href="{{ url_for('ranking') }}">Ver ranking</a>
+        <a class="btn fino" href="{{ url_for('form_talento') }}">Nueva evaluación</a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

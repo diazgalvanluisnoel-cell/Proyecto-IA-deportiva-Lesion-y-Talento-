@@ -1,0 +1,4 @@
+tipo_de_split,roc_auc_test
+Filas al azar (con fuga entre semanas solapadas),0.6812
+"Temporal (mismos atletas, semanas posteriores)",0.5968
+Por atleta (atletas nunca vistos) - usado en este proyecto,0.6417

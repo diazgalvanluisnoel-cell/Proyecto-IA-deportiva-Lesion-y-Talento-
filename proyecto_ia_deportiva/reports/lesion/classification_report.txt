@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+  sin lesión      0.991     0.741     0.848      6136
+      lesión      0.022     0.473     0.041        74
+
+    accuracy                          0.738      6210
+   macro avg      0.507     0.607     0.445      6210
+weighted avg      0.980     0.738     0.839      6210

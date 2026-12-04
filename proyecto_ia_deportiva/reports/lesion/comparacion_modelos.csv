@@ -1,0 +1,4 @@
+modelo,roc_auc_cv,roc_auc_std,pr_auc_cv,pr_auc_std,roc_auc_test,pr_auc_test
+RandomForest,0.6377,0.0544,0.025,0.01,0.6417,0.0184
+LogisticRegression,0.6275,0.0527,0.0246,0.01,0.6255,0.0165
+GradientBoosting,0.6202,0.0405,0.0197,0.0031,0.6492,0.0267

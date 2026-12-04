@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Detección de talento{% endblock %}
+{% block contenido %}
+<div class="contenedor pagina">
+  <h1>Detección de talento</h1>
+  <p class="sub">Ingresa las mediciones del niño o adolescente. Usa un código anónimo, nunca el nombre real.</p>
+
+  {% if errores %}
+  <div class="errores" role="alert"><b>Revisa estos datos:</b><ul>{% for e in errores %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+
+  <div class="barra-ejemplos">
+    <span>Cargar ejemplo:</span>
+    <button type="button" class="btn fino" data-ejemplo="alto">Perfil destacado</button>
+    <button type="button" class="btn fino" data-ejemplo="medio">Perfil medio</button>
+    <button type="button" class="btn fino" data-ejemplo="bajo">Perfil bajo</button>
+  </div>
+
+  <form class="tarjeta" method="post" action="{{ url_for('ruta_predecir_talento') }}" novalidate>
+    <section class="grupo"><h3>Identificación</h3><div class="campos">
+      <div><label for="codigo">Código anónimo<small>Opcional, p. ej. N-014</small></label>
+        <input id="codigo" name="codigo" maxlength="20" value="{{ valores.get('codigo', '') }}" autocomplete="off"></div>
+      <div><label for="sexo">Sexo</label>
+        <select id="sexo" name="sexo" required>{% for k, n in sexos.items() %}<option value="{{ k }}" {{ 'selected' if valores.get('sexo', 'M') == k }}>{{ n }}</option>{% endfor %}</select></div>
+      <div><label for="deporte">Deporte practicado</label>
+        <select id="deporte" name="deporte" required>{% for k, n in deportes.items() %}<option value="{{ k }}" {{ 'selected' if valores.get('deporte', 'futbol') == k }}>{{ n }}</option>{% endfor %}</select></div>
+    </div></section>
+
+    {% set ns = namespace(grupo='') %}
+    {% for c in campos %}
+      {% if c.grupo != ns.grupo %}
+        {% if ns.grupo != '' %}</div></section>{% endif %}
+        <section class="grupo"><h3>{{ c.grupo }}</h3><div class="campos">
+        {% set ns.grupo = c.grupo %}
+      {% endif %}
+      <div>
+        <label for="{{ c.name }}">{{ c.label }}{% if c.ayuda %}<small>{{ c.ayuda }}</small>{% endif %}</label>
+        <input type="number" inputmode="decimal" id="{{ c.name }}" name="{{ c.name }}" min="{{ c.min }}" max="{{ c.max }}" step="{{ c.step }}"
+               value="{{ valores.get(c.name, c.default) }}" {{ '' if c.name in opcionales else 'required' }}>
+      </div>
+    {% endfor %}
+    </div></section>
+    <button class="btn" type="submit">Evaluar talento</button>
+  </form>
+</div>
+<script>
+const EJEMPLOS = {
+  alto:  {edad_cronologica:13,edad_biologica:13.6,historial_familiar:2,altura_cm:158,peso_kg:45,envergadura_cm:162,velocidad_20m_s:3.7,salto_vertical_cm:44,agilidad_s:10.2,resistencia_m:1950,coordinacion:78},
+  medio: {edad_cronologica:13,edad_biologica:13.3,historial_familiar:1,altura_cm:152,peso_kg:44,envergadura_cm:154,velocidad_20m_s:4.1,salto_vertical_cm:33,agilidad_s:11.1,resistencia_m:1500,coordinacion:62},
+  bajo:  {edad_cronologica:13,edad_biologica:13.0,historial_familiar:0,altura_cm:148,peso_kg:46,envergadura_cm:148,velocidad_20m_s:4.55,salto_vertical_cm:24,agilidad_s:12.1,resistencia_m:1100,coordinacion:48}
+};
+document.querySelectorAll('[data-ejemplo]').forEach(b => b.addEventListener('click', () => {
+  const e = EJEMPLOS[b.dataset.ejemplo];
+  for (const k in e) { const i = document.getElementById(k); if (i) i.value = e[k]; }
+}));
+</script>
+{% endblock %}

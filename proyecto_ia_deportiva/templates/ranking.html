@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Ranking{% endblock %}
+{% block contenido %}
+<div class="contenedor pagina">
+  <h1>Ranking de talento</h1>
+  <p class="sub">Puntaje = probabilidad de «alto» + 0,5 × probabilidad de «medio». Todos los datos son anónimos.</p>
+  <div class="rejilla g2">
+    <section class="tarjeta">
+      <h3 style="margin-top:0">Evaluados en esta sesión</h3>
+      {% if evaluados %}
+      <div class="tabla-scroll"><table>
+        <tr><th>#</th><th>Código</th><th>Deporte</th><th>Edad</th><th>Nivel</th><th>Puntaje</th></tr>
+        {% for e in evaluados %}<tr><td class="pos">{{ loop.index }}</td><td>{{ e.codigo }}</td><td>{{ e.deporte }}</td><td>{{ e.edad }}</td><td class="nivel-{{ e.nivel }}">{{ e.nivel|capitalize }}</td><td>{{ e.puntaje }}</td></tr>{% endfor %}
+      </table></div>
+      <p class="sub" style="margin-top:12px">Solo se guardan en memoria mientras la aplicación está abierta.</p>
+      {% else %}
+      <p class="sub">Aún no has evaluado a nadie. <a href="{{ url_for('form_talento') }}">Evalúa un niño</a> y aparecerá aquí.</p>
+      {% endif %}
+    </section>
+    <section class="tarjeta">
+      <h3 style="margin-top:0">Top 15 de la población de referencia ({{ total }})</h3>
+      <div class="tabla-scroll"><table>
+        <tr><th>#</th><th>Código</th><th>Sexo</th><th>Deporte</th><th>Edad</th><th>Puntaje</th></tr>
+        {% for t in top %}<tr><td class="pos">{{ t.posicion }}</td><td>{{ t.id_nino }}</td><td>{{ t.sexo }}</td><td>{{ t.deporte|capitalize }}</td><td>{{ t.edad_cronologica }}</td><td>{{ t.puntaje }}</td></tr>{% endfor %}
+      </table></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
